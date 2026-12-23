@@ -1,0 +1,23 @@
+# The smoke test (ctest -R repl_smoke): every command once, plus two user errors, and an
+# ascending fill that starts at the largest key (it must not wrap around to 0).
+insert 5 50
+insert 5 99
+get 5
+get 6
+fill 300 asc
+scan 0 8 10
+rscan 290 1000 2
+del 5
+del 5
+stats
+validate
+frobnicate
+get five
+reset append
+fill 300 asc
+stats
+reset
+insert 18446744073709551615 7
+fill 3 asc
+scan 0 10
+quit

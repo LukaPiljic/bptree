@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-system="canopy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Disk-Oriented B+ Tree and Storage Engine</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="description" content="Insert and delete keys and watch a real C++ B+ tree, compiled to WebAssembly, split, borrow, merge and change its root, one step at a time." />
+    <script>
+      // Theme before the first paint: the visitor's choice, else the system setting.
+      (() => {
+        let mode = null;
+        try { mode = localStorage.getItem('bptree-theme'); } catch { /* private mode */ }
+        if (mode !== 'dark' && mode !== 'light') mode = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.mode = mode;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

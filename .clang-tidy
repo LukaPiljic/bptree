@@ -1,0 +1,17 @@
+# Static analysis rules. Findings fail CI (WarningsAsErrors).
+Checks: >
+  bugprone-*,
+  cppcoreguidelines-*,
+  modernize-*,
+  performance-*,
+  readability-*,
+  -modernize-use-trailing-return-type,
+  -readability-magic-numbers,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -readability-identifier-length
+# Disabled: trailing return types are pure style; magic numbers are
+# unavoidable in byte layouts; k, v and i are fine names here.
+# cppcoreguidelines-pro-type-reinterpret-cast stays ON: the code suppresses it
+# locally with a justified NOLINT where page bytes are viewed as a node.
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/include/bptree/.*'

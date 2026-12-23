@@ -1,0 +1,7 @@
+BasedOnStyle: Google
+ColumnLimit: 100
+IndentWidth: 4
+PointerAlignment: Left # so its: int* p instead of int *p
+
+# Code formatting rules
+# One shared style means diffs show real changes, not whitespace inconsistencies

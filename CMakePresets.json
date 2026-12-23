@@ -1,0 +1,81 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "BPTREE_WERROR": "ON"
+      }
+    },
+    { "name": "debug",   "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+    { "name": "release", "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } },
+    { "name": "asan",    "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug",
+        "BPTREE_SANITIZER": "address,undefined" } },
+    { "name": "tsan",    "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug",
+        "BPTREE_SANITIZER": "thread" } },
+    { "name": "bench",   "inherits": "base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release",
+        "BPTREE_BUILD_BENCH": "ON",
+        "BPTREE_BUILD_TESTS": "OFF" } },
+    { "name": "wasm",    "inherits": "base",
+      "displayName": "WebAssembly visualizer (source ~/emsdk/emsdk_env.sh first)",
+      "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release",
+        "BPTREE_BUILD_TESTS": "OFF",
+        "BPTREE_BUILD_TOOLS": "OFF",
+        "BPTREE_BUILD_VIZ": "ON" } }
+  ],
+
+  "buildPresets": [
+    { "name": "debug",   "configurePreset": "debug" },
+    { "name": "release", "configurePreset": "release" },
+    { "name": "asan",    "configurePreset": "asan" },
+    { "name": "tsan",    "configurePreset": "tsan" },
+    { "name": "bench",   "configurePreset": "bench" },
+    { "name": "wasm",    "configurePreset": "wasm" }
+  ],
+
+  "testPresets": [
+    { "name": "debug",   "configurePreset": "debug",
+      "output": { "outputOnFailure": true } },
+    { "name": "release", "configurePreset": "release",
+      "output": { "outputOnFailure": true } },
+    { "name": "asan",    "configurePreset": "asan",
+      "output": { "outputOnFailure": true } },
+    { "name": "tsan",    "configurePreset": "tsan",
+      "output": { "outputOnFailure": true } },
+    { "name": "wasm",    "configurePreset": "wasm",
+      "output": { "outputOnFailure": true } }
+  ],
+
+  "workflowPresets": [
+    { "name": "debug", "steps": [
+      { "type": "configure", "name": "debug" },
+      { "type": "build",     "name": "debug" },
+      { "type": "test",      "name": "debug" } ] },
+    { "name": "asan", "steps": [
+      { "type": "configure", "name": "asan" },
+      { "type": "build",     "name": "asan" },
+      { "type": "test",      "name": "asan" } ] },
+
+    { "name": "release", "steps": [
+      { "type": "configure", "name": "release" },
+      { "type": "build",     "name": "release" },
+      { "type": "test",      "name": "release" } ] },
+
+    { "name": "wasm", "steps": [
+      { "type": "configure", "name": "wasm" },
+      { "type": "build",     "name": "wasm" },
+      { "type": "test",      "name": "wasm" } ] }
+  ]
+}

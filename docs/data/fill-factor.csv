@@ -1,0 +1,17 @@
+order,n,split_policy,height,leaves,avg_leaf_fill,bytes_per_key
+ascending,100000,half,3,781,0.5041,32.32
+descending,100000,half,3,787,0.5003,32.56
+random,100000,half,3,526,0.7485,21.79
+clustered,100000,half,3,599,0.6573,24.78
+ascending,1000000,half,3,7812,0.5040,32.26
+descending,1000000,half,3,7874,0.5000,32.51
+random,1000000,half,3,5649,0.6969,23.28
+clustered,1000000,half,3,6017,0.6543,24.78
+ascending,100000,rightmost-append,3,437,0.9009,18.10
+descending,100000,rightmost-append,3,787,0.5003,32.56
+random,100000,rightmost-append,3,526,0.7485,21.79
+clustered,100000,rightmost-append,3,599,0.6573,24.78
+ascending,1000000,rightmost-append,3,4367,0.9015,18.03
+descending,1000000,rightmost-append,3,7874,0.5000,32.51
+random,1000000,rightmost-append,3,5649,0.6969,23.28
+clustered,1000000,rightmost-append,3,6016,0.6544,24.78

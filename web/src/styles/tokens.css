@@ -1,0 +1,96 @@
+/* Canopy: Glass and light through leaves: frosted panels and translucent nodes over a soft green glow, with gentle depth and a springy settle. */
+
+[data-system="canopy"] {
+  --font-display: "Onest Variable", "Onest", system-ui, sans-serif;
+  --font-text: "Onest Variable", "Onest", system-ui, sans-serif;
+  --font-data: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.03em;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 19px;
+  --fs-xl: 28px;
+  --fs-xxl: 44px;
+  --fs-key: 14px;
+  --lh-text: 1.55;
+  --lh-display: 1.05;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --radius-control: 12px;
+  --radius-node: 14px;
+  --radius-card: 20px;
+  --radius-pill: 999px;
+  --shadow-node: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 6px 18px rgb(4 30 20 / 0.28);
+  --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 10px 30px rgb(4 30 20 / 0.22);
+  --shadow-raised: 0 18px 48px rgb(4 30 20 / 0.30);
+  --ease: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --step-slow: 3000ms;
+  --step-normal: 1500ms;
+  --step-fast: 700ms;
+  --move-slow: 1400ms;
+  --move-normal: 850ms;
+  --move-fast: 400ms;
+}
+
+[data-system="canopy"][data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #0b1411;
+  --surface: #15211c;
+  --surface2: #1b2a24;
+  --canvas: #0f1a16;
+  --glow: #173a2d;
+  --border: #2e463c;
+  --text: #eaf5ef;
+  --muted: #9db5a9;
+  --accent: #34d399;
+  --on-accent: #04140d;
+  --node-fill: #1a2a24;
+  --node-border: #3fbf8f;
+  --node-header: #34d399;
+  --on-node-header: #04140d;
+  --key-text: #eaf5ef;
+  --edge: #4a9e7e;
+  --path: #eaf5ef;
+  --op-insert: #6aa9ff;
+  --op-erase: #ff7a85;
+  --op-split: #ffad5c;
+  --op-borrow: #4fd8eb;
+  --op-merge: #b794ff;
+  --op-root: #ff7ac8;
+  --on-op: #04140d;
+}
+
+[data-system="canopy"][data-mode="light"] {
+  color-scheme: light;
+  --bg: #edf3ef;
+  --surface: #ffffff;
+  --surface2: #e3ede7;
+  --canvas: #f5f9f6;
+  --glow: #d4eadf;
+  --border: #c3d6cb;
+  --text: #0f211a;
+  --muted: #4a6258;
+  --accent: #047857;
+  --on-accent: #ffffff;
+  --node-fill: #ffffff;
+  --node-border: #04805e;
+  --node-header: #047857;
+  --on-node-header: #ffffff;
+  --key-text: #0f211a;
+  --edge: #4b8f74;
+  --path: #0f211a;
+  --op-insert: #1d5fd1;
+  --op-erase: #c62835;
+  --op-split: #b4540a;
+  --op-borrow: #0b7285;
+  --op-merge: #7044d6;
+  --op-root: #c0267e;
+  --on-op: #ffffff;
+}
