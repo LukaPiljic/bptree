@@ -172,7 +172,7 @@ and a `std::map` side by side, compares every return value, and every N ops runs
   `BPTREE_ASSERT` aborts the process before GoogleTest could print it.
 
 **Why 128-byte pages.** A 4 KiB tree needs tens of thousands of keys to reach height 3; a 128-byte
-tree reaches height 3 at 27 keys. With 2,000 ops of an insert-only mix, the 128-byte trees
+tree reaches height 3 at 27 keys. With 2,000 ops of a mix without erase, the 128-byte trees
 reached height 5 or 6 and the 256-byte trees height 4, so inner splits at every level happen thousands of
 times per run. The 4 KiB configuration (20,000 ops) stays at height 2; it is there to test the real
 page size, not depth.
